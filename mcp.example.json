@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "insales": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/insales-theme-mcp/bin/insales-mcp.mjs"
+      ],
+      "env": {
+        "INSALES_STORE_URL": "https://shop.myinsales.ru",
+        "INSALES_API_KEY_ID": "<api-key-id>",
+        "INSALES_API_KEY_PASSWORD": "<api-key-password>"
+      }
+    }
+  }
+}
