@@ -1,9 +1,10 @@
 {
   "mcpServers": {
     "insales": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/absolute/path/to/insales-theme-mcp/bin/insales-mcp.mjs"
+        "-y",
+        "insales-theme-mcp@latest"
       ],
       "env": {
         "INSALES_STORE_URL": "https://shop.myinsales.ru",

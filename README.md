@@ -7,9 +7,9 @@ MCP-сервер для работы с товарами, каталогом, к
 Скопируйте этот промпт в Codex, Cursor или другой агент с доступом к терминалу и файлам.
 
 ```text
-Клонируй git@gitlab.insalesteam.ru:insales/insales-theme-mcp.git и установи InSales MCP командой npm install -g из каталога репозитория. Нужен Node.js 22.13 или новее.
+Настрой MCP-сервер InSales из npm-пакета insales-theme-mcp. Нужен Node.js 22.13 или новее.
 Определи файл настроек MCP моего клиента и добавь в него сервер insales. Если файла ещё нет, создай его в стандартном месте для этого клиента.
-Используй команду insales-mcp и транспорт stdio. Если клиент не видит команду в PATH, укажи абсолютный путь к ней.
+В настройках MCP укажи команду npx и аргументы ["-y", "insales-theme-mcp@latest"], транспорт — stdio.
 Сохрани остальные настройки и уже введённые реквизиты. Для нового подключения используй следующие заполнители в окружении сервера.
 INSALES_STORE_URL=https://shop.myinsales.ru
 INSALES_API_KEY_ID=<api-key-id>
@@ -24,7 +24,7 @@ INSALES_API_KEY_PASSWORD=<api-key-password>
 
 ## Ручная настройка
 
-Клонируйте репозиторий и выполните `npm ci`, затем укажите абсолютный путь к `bin/insales-mcp.mjs` в настройках клиента. Используйте [пример JSON](mcp.example.json) или [конфигурацию Codex](docs/configuration.md#codex).
+В настройках MCP укажите команду `npx` и аргументы `["-y", "insales-theme-mcp@latest"]`. Используйте [пример JSON](mcp.example.json) или [конфигурацию Codex](docs/configuration.md#codex).
 
 ## Режимы и доступ к темам
 

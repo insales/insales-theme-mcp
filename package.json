@@ -54,6 +54,5 @@
     "knowledge/",
     "vendor/insales-coder/",
     "mcp.example.json"
-  ],
-  "private": true
+  ]
 }

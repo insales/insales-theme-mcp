@@ -19,8 +19,8 @@
 
 ```toml
 [mcp_servers.insales]
-command = "node"
-args = ["/absolute/path/to/insales-theme-mcp/bin/insales-mcp.mjs"]
+command = "npx"
+args = ["-y", "insales-theme-mcp@latest"]
 
 [mcp_servers.insales.env]
 INSALES_STORE_URL = "https://shop.myinsales.ru"
