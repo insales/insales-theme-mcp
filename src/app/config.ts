@@ -50,7 +50,7 @@ export function configFromEnvironment(
 export function mcpOptionsFromEnvironment(environment: NodeJS.ProcessEnv = process.env) {
   const mode = environment.INSALES_MCP_MODE ?? 'code';
   const fullApi = environment.INSALES_MCP_FULL_API ?? 'false';
-  const access = environment.INSALES_MCP_ACCESS ?? 'full';
+  const access = environment.INSALES_MCP_ACCESS ?? 'theme_files';
   const theme = environment.INSALES_MCP_THEME_ID?.trim();
   if (mode !== 'code' && mode !== 'tools')
     throw new Fault('invalid_config', 'INSALES_MCP_MODE должен быть code или tools.');

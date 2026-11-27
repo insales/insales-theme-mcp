@@ -44,7 +44,7 @@ env_vars = ["INSALES_STORE_URL", "INSALES_API_KEY_ID", "INSALES_API_KEY_PASSWORD
 |---|---|---|
 | `INSALES_MCP_MODE` | `code` | В режиме `code` помощник может собрать несколько действий в один вызов. Выберите `tools`, если нужны именованные инструменты. |
 | `INSALES_MCP_FULL_API` | `false` | Значение `true` подключает каталог опубликованных операций REST API InSales. |
-| `INSALES_MCP_ACCESS` | `full` | `theme_files` разрешает запись только в темы, виджеты, блоки и раздел «Файлы» (`/admin/theme_editor/v1`, `/admin/themes`, `/admin/files`). Товары, каталог, страницы, меню и остальные данные можно читать. Ограничение действует и на методы полного REST API. Вместе с `INSALES_MCP_THEME_ID` действуют оба правила. |
+| `INSALES_MCP_ACCESS` | `theme_files` | `theme_files` разрешает запись только в темы, виджеты, блоки и раздел «Файлы» (`/admin/theme_editor/v1`, `/admin/themes`, `/admin/files`). Товары, каталог, страницы, меню и остальные данные можно читать. Ограничение действует и на методы полного REST API. Вместе с `INSALES_MCP_THEME_ID` действуют оба правила. |
 | `INSALES_MCP_THEME_ID` | Пусто | Положительный ID разрешает запись в эту тему и сохраняет чтение всех тем. Публикация и дублирование тем блокируются. Доступ к общим ресурсам и данным магазина по-прежнему определяют права API-ключа. |
 
 В режиме `tools` начните с `list_stores`, затем вызовите `read_content` с `store_id`, `kind: "product"` и `mode: "list"`. Для операций с темой `theme_api` показывает схемы. Передайте имя операции и её `arguments` в `theme_read` или `theme_write`. При включённом REST-каталоге эту же роль выполняют `api_catalog`, `api_read` и `api_write`. [Справочник REST API InSales](https://api.insales.ru/)

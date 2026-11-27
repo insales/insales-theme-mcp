@@ -18,7 +18,7 @@ test('MCP options are independent of store credentials', () => {
   assert.deepEqual(mcpOptionsFromEnvironment({}), {
     mode: 'code',
     fullApi: false,
-    access: 'full',
+    access: 'theme_files',
     themeId: undefined,
   });
   assert.deepEqual(
@@ -30,6 +30,7 @@ test('MCP options are independent of store credentials', () => {
     }),
     { mode: 'tools', fullApi: true, access: 'theme_files', themeId: 9 },
   );
+  assert.equal(mcpOptionsFromEnvironment({ INSALES_MCP_ACCESS: 'full' }).access, 'full');
   for (const [key, value] of [
     ['INSALES_MCP_MODE', 'other'],
     ['INSALES_MCP_FULL_API', 'yes'],

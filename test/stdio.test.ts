@@ -75,6 +75,7 @@ test('stdio honors tool mode and the optional public API at startup', async () =
               stderr: 'pipe',
             }),
           );
+          assert.match(client.getInstructions() ?? '', /theme_files/);
           const names = (await client.listTools()).tools.map(({ name }) => name);
           if (mode === 'code') {
             assert.deepEqual(names, ['execute_read', 'execute_write']);
@@ -84,7 +85,7 @@ test('stdio honors tool mode and the optional public API at startup', async () =
             });
             assert.ok(Array.isArray(response.content));
             const execution = JSON.parse(response.content[0].text);
-            assert.equal(execution.result.total, fullApi === 'true' ? 293 : 0);
+            assert.equal(execution.result.total, fullApi === 'true' ? 123 : 0);
           } else {
             assert.ok(names.includes('theme_api'));
             assert.equal(names.includes('api_catalog'), fullApi === 'true');
