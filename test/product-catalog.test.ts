@@ -368,7 +368,7 @@ test('local images accept a configured root symlink and reject a default root sy
   });
   // common.js derives its default directory from its module URL.
   cpSync(new URL('../src/', import.meta.url), join(directory, 'dist', 'src'), { recursive: true });
-  writeFileSync(join(directory, 'package.json'), '{"type":"module"}');
+  writeFileSync(join(directory, 'package.json'), '{"type":"module","version":"1.0.0"}');
   const imageModule = pathToFileURL(join(directory, 'dist/src/infrastructure/uploads/image.js'));
   const { localFile, attachment } = (await import(imageModule.href)) as typeof ImageUpload;
   const realRoot = join(directory, 'images');

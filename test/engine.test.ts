@@ -15,12 +15,12 @@ import {
   validatedLookup,
 } from '../src/api.js';
 import { createPreparedWriteFixture } from './prepared-write-fixture.js';
-import { Fault } from '../src/shared/common.js';
+import { Fault, VERSION } from '../src/shared/common.js';
 
 type Json = Record<string, any>;
 import type { Credentials } from '../src/app/config.js';
 import { InSalesClient } from '../src/infrastructure/insales/admin-client.js';
-import { Response, fetch as undiciFetch } from 'undici';
+import { Headers, Response, fetch as undiciFetch } from 'undici';
 
 class FakeTransport implements Transport {
   objects = new Map<string, Json>([
@@ -481,7 +481,7 @@ test('URL restrictions and public IP validation', () => {
     assert.equal(publicAddress(ip), false, ip);
   assert.equal(publicAddress('8.8.8.8'), true);
 });
-test('outbound transport preserves HTTPS URL and rejects redirects', async () => {
+test('outbound transport sends a versioned User-Agent and rejects redirects', async () => {
   const store: Store = {
     id: 'one',
     name: 'Example',
@@ -492,6 +492,7 @@ test('outbound transport preserves HTTPS URL and rejects redirects', async () =>
     assert.equal(requestUrl, 'https://shop.myinsales.ru/admin/themes.json');
     assert.equal(init?.redirect, 'error');
     assert.ok(init?.dispatcher);
+    assert.equal(new Headers(init?.headers).get('User-Agent'), `InSales-MCP/${VERSION}`);
     return new Response('', { status: 302, headers: { location: 'https://example.com/' } });
   }) as typeof undiciFetch);
   await assert.rejects(

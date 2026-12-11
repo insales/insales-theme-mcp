@@ -2,7 +2,7 @@ import dns from 'node:dns';
 import type { LookupOptions } from 'node:dns';
 import ipaddr from 'ipaddr.js';
 import { Agent, fetch } from 'undici';
-import { Fault, isRecord, type Json } from '../../shared/common.js';
+import { Fault, isRecord, VERSION, type Json } from '../../shared/common.js';
 import { apiPathForLog, type ApiErrorLog } from '../logging/api-error-log.js';
 import type { Store } from '../persistence/state.js';
 import type { Credentials } from '../../app/config.js';
@@ -318,6 +318,7 @@ export class HttpTransport implements Transport {
           redirect: 'error',
           signal: AbortSignal.timeout(options.timeoutMs ?? 25000),
           headers: {
+            'User-Agent': `InSales-MCP/${VERSION}`,
             Authorization:
               'Basic ' +
               Buffer.from(`${credentials.key}:${credentials.password}`).toString('base64'),

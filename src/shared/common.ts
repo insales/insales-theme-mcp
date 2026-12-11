@@ -1,9 +1,13 @@
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-export const VERSION = '1.1.0';
+const packageMetadata = createRequire(import.meta.url)(join(ROOT, 'package.json')) as {
+  version: string;
+};
+export const VERSION = packageMetadata.version;
 export class Fault extends Error {
   constructor(
     public code: string,
