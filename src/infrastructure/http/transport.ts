@@ -3,6 +3,7 @@ import type { LookupOptions } from 'node:dns';
 import ipaddr from 'ipaddr.js';
 import { Agent, fetch } from 'undici';
 import { Fault, isRecord, VERSION, type Json } from '../../shared/common.js';
+import { mcpClientName } from '../../shared/mcp-client.js';
 import { apiPathForLog, type ApiErrorLog } from '../logging/api-error-log.js';
 import type { Store } from '../persistence/state.js';
 import type { Credentials } from '../../app/config.js';
@@ -301,6 +302,14 @@ export class HttpTransport implements Transport {
     ) {
       throw new Fault('validation_failed', 'Некорректный Idempotency-Key.');
     }
+
+    const clientName = mcpClientName.getStore();
+    const clientHeaders: Record<string, string> = {};
+    const invalidClientNameCharacter = /[^ -~]/;
+    if (clientName?.trim() && !invalidClientNameCharacter.test(clientName)) {
+      clientHeaders['X-InSales-MCP-Client'] = clientName;
+    }
+
     const started = Date.now();
     let phase = 'connect';
     let httpStatus: number | undefined;
@@ -319,6 +328,7 @@ export class HttpTransport implements Transport {
           signal: AbortSignal.timeout(options.timeoutMs ?? 25000),
           headers: {
             'User-Agent': `InSales-MCP/${VERSION}`,
+            ...clientHeaders,
             Authorization:
               'Basic ' +
               Buffer.from(`${credentials.key}:${credentials.password}`).toString('base64'),
